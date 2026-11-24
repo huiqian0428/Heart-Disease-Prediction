@@ -357,7 +357,7 @@ ui <- fluidPage(
               h4("Patient Information"),
               p("Enter the patient's clinical information for heart disease prediction."),
               
-              numericInput("age", "Age (years)",value = 50, min = 1, max = 100),
+              numericInput("age", "Age (years)",value = 50, min = 18, max = 80),
               helpText("The patient's age in years."),
               
               selectInput("sex", "Sex", choices = character(0)),
