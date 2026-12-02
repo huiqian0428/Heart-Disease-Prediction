@@ -252,6 +252,11 @@ ui <- fluidPage(
     "and Statistical Modelling"
   ),
   
+  p(
+    strong("Dataset Year: 1989"),
+    style = "color: #555555; font-size: 14px;"
+  ),
+  
   wellPanel(
     
     h3("Welcome to Heart Disease Analytics and Prediction"),
@@ -364,7 +369,18 @@ ui <- fluidPage(
               helpText("Biological sex of the patient."),
               
               selectInput("cp", "Chest Pain Type", choices = character(0)),
-              helpText("Type of chest pain experienced by the patient."),
+              
+              helpText(
+                "Select the type of chest pain experienced by the patient:",
+                br(),
+                "1. Typical Angina – Chest pain commonly associated with physical activity or stress.",
+                br(),
+                "2. Atypical Angina – Chest pain that has some characteristics of typical angina.",
+                br(),
+                "3. Non-Anginal Pain – Chest pain that does not follow the typical pattern of angina.",
+                br(),
+                "4. Asymptomatic – No reported chest pain symptoms."
+              ),
               
               numericInput("trestbps", "Resting Blood Pressure (mm Hg)",value = 120, min = 50, max = 200),
               helpText("Blood pressure measured while the patient is at rest."),
@@ -564,7 +580,7 @@ server <- function(input, output, session) {
   # ------------------------------------------------------------
   # Tab 2: Model (Logistic Regression)
   # ------------------------------------------------------------
-
+  
   output$logistic_summary <- renderPrint({
     result <- current_analysis()
     summary(result$logistic_env$logistic_model)
@@ -605,11 +621,11 @@ server <- function(input, output, session) {
     )
     abline(a = 0, b = 1, lty = 2, col = "red")
   })
-
+  
   # ------------------------------------------------------------
   # Tab 2: Model (Decision Tree)
   # ------------------------------------------------------------
-
+  
   output$decision_tree_plot <- renderPlot({
     result <- current_analysis()
     rpart.plot(
