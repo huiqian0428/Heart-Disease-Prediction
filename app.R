@@ -8,7 +8,7 @@ app_dir <- normalizePath(getwd(), winslash = "/", mustWork = TRUE)
 clean_script <- file.path(app_dir, "EDA Assignment.R")
 logistic_script <- file.path(app_dir, "LOGISTIC REGRESSION MODEL.R")
 tree_script <- file.path(app_dir, "DecisionTreeAnalysis.R")
-eda_module_script <- file.path(app_dir, "heart_eda_module.R")
+eda_module_script <- file.path(app_dir, "heart_eda_module_2.R")
 default_data_file <- file.path(app_dir, "heart_disease.csv")
 
 required_scripts <- c(
